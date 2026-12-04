@@ -1,12 +1,18 @@
-        body { background: #1a1a1a; color: #eee; font-family: 'Courier New', monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+:root {
+    /* Brief: dim torch-lit dungeon. Warm near-black, one amber accent (same as the title), square corners, no glows. */
+    --bg: #14120f; --panel: #1d1a16; --panel-2: #26221c; --line: #3d372e; --line-hi: #6b6252;
+    --fg: #ece6d8; --dim: #9a917f; --accent: #ffb800;
+    --font: 'JetBrains Mono', 'Courier New', monospace;
+}
+        body { background: var(--bg); color: var(--fg); font-family: var(--font); display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
         
         #game-layout { display: flex; align-items: flex-start; gap: 20px; position: relative; }
-        .sidebar { background: #252525; padding: 15px; border: 2px solid #444; width: 160px; height: 400px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; }
+        .sidebar { background: var(--panel); padding: 15px; border: 2px solid var(--line); width: 160px; height: 400px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; }
         #stage-container { display: flex; flex-direction: column; gap: 10px; }
         #stage { position: relative; width: 600px; height: 400px; cursor: crosshair; }
-        canvas { border: 4px solid #444; background: #000; image-rendering: pixelated; display: block; }
+        canvas { border: 4px solid var(--line); background: #000; image-rendering: pixelated; display: block; }
         
-        .info-bar { background: #222; border: 2px solid #444; height: 40px; display: flex; align-items: center; justify-content: space-around; font-weight: bold; font-size: 14px; }
+        .info-bar { background: var(--panel); border: 2px solid var(--line); height: 40px; display: flex; align-items: center; justify-content: space-around; font-weight: bold; font-size: 14px; }
         
         /* Boss UI Overlay and also I the creator use arch btw */
         #boss-ui { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 80%; text-align: center; display: none; pointer-events: none; }
@@ -15,34 +21,35 @@
         #boss-label { color: #f00; font-weight: bold; text-transform: uppercase; font-size: 12px; text-shadow: 2px 2px #000; }
 
         .overlay-layer { position: absolute; top: 0; left: 0; width: 600px; height: 400px; display: flex; align-items: center; justify-content: center; z-index: 100; pointer-events: none; }
-        .ui-panel { background: rgba(0,0,0,0.95); width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 4px solid #444; pointer-events: auto; text-align: center; padding: 20px; box-sizing: border-box; }
+        .ui-panel { background: rgba(0,0,0,0.95); width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 4px solid var(--line); pointer-events: auto; text-align: center; padding: 20px; box-sizing: border-box; }
         
-        .hot-slot { width: 60px; height: 60px; background: #111; border: 2px solid #444; display: flex; align-items: center; justify-content: center; position: relative; margin: 0 auto; }
+        .hot-slot { width: 60px; height: 60px; background: #111; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; position: relative; margin: 0 auto; }
         .hot-slot img { width: 40px; height: 40px; image-rendering: pixelated; }
         .durability-bg { position: absolute; top: -8px; width: 100%; height: 5px; background: #444; border: 1px solid #000; }
         .durability-fill { height: 100%; background: #0af; width: 0%; transition: width 0.2s; }
         
         .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
-        button { background: #444; color: white; border: 1px solid #666; padding: 8px; cursor: pointer; font-family: inherit; }
-        button:hover { background: #555; border-color: #0f0; }
+        button { background: var(--panel-2); color: var(--fg); border: 1px solid var(--line-hi); padding: 8px; cursor: pointer; font-family: inherit; }
+        button:hover { background: var(--line); border-color: var(--accent); }
+        button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
         #footer-ui { width: 810px; display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
         .github-icon { width: 32px; height: 32px; image-rendering: pixelated; transition: opacity 0.2s; }
         .github-icon:hover { opacity: 0.7; }
 
-        #info-trigger { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #888; display: flex; align-items: center; justify-content: center; cursor: help; position: relative; font-weight: bold; color: #888; }
+        #info-trigger { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--dim); display: flex; align-items: center; justify-content: center; cursor: help; position: relative; font-weight: bold; color: #888; }
         #info-trigger:hover { border-color: #0af; color: #0af; }
         #controls-tooltip { position: absolute; bottom: 40px; left: -85px; width: 200px; background: rgba(0,0,0,0.95); border: 2px solid #0af; padding: 10px; color: #fff; font-size: 11px; text-align: left; visibility: hidden; opacity: 0; transition: 0.2s; pointer-events: none; z-index: 200; }
         #info-trigger:hover #controls-tooltip { visibility: visible; opacity: 1; }
 
-        #lang-select { background: #252525; color: #eee; border: 1px solid #444; padding: 4px 6px; font-family: inherit; font-size: 11px; cursor: pointer; }
+        #lang-select { background: var(--panel); color: var(--fg); border: 1px solid var(--line); padding: 4px 6px; font-family: inherit; font-size: 11px; cursor: pointer; }
         #lang-select:hover { border-color: #0af; }
 
         /* Death screen stat row */
         .stat-row { display: flex; justify-content: space-between; width: 260px; padding: 5px 0; border-bottom: 1px solid #333; font-size: 13px; }
         .stat-row:last-child { border-bottom: none; }
         .stat-label { color: #888; }
-        .stat-value { color: #eee; font-weight: bold; }
+        .stat-value { color: var(--fg); font-weight: bold; }
 
         /* Boss dialog */
         #menu-dialog { border-color: #911; }
@@ -69,18 +76,18 @@
         .lb-row.copied { background: rgba(80,200,120,.25); }
         .lb-copied { position: absolute; right: 6px; top: 3px; color: #6f6; font-weight: bold; background: #111; padding: 0 6px; }
         #settings-list { width: 90%; max-width: 460px; }
-        .set-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 8px; border-bottom: 1px solid #222; font-size: 13px; color: #ccc; text-align: left; }
+        .set-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 8px; border-bottom: 1px solid var(--panel); font-size: 13px; color: #ccc; text-align: left; }
         .set-toggle { min-width: 56px; padding: 3px 8px; font-size: 12px; background: #2a1515; color: #f88; border: 1px solid #633; cursor: pointer; font-family: inherit; }
         .set-toggle.on { background: #14281a; color: #6f6; border-color: #3a6; }
-        #settings-lang { background: #252525; color: #eee; border: 1px solid #444; padding: 3px 6px; font-family: inherit; font-size: 12px; }
+        #settings-lang { background: var(--panel); color: var(--fg); border: 1px solid var(--line); padding: 3px 6px; font-family: inherit; font-size: 12px; }
         #menu-buttons { display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); gap: 10px; width: 90%; max-width: 380px; }
         #menu-buttons button { margin: 0 !important; padding: 10px 8px; }
         #ach-list { width: 92%; max-width: 440px; max-height: 250px; overflow-y: auto; border: 1px solid #333; background: #111; }
-        .ach-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-bottom: 1px solid #222; text-align: left; opacity: .55; }
+        .ach-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--panel); text-align: left; opacity: .55; }
         .ach-row.got { opacity: 1; }
         .ach-ic { color: #555; font-size: 18px; width: 20px; text-align: center; }
         .ach-row.got .ach-ic { color: #fd0; }
-        .ach-tx { flex: 1; display: flex; flex-direction: column; font-size: 12px; color: #eee; }
+        .ach-tx { flex: 1; display: flex; flex-direction: column; font-size: 12px; color: var(--fg); }
         .ach-tx small { color: #888; font-size: 10px; margin-top: 2px; }
         .ach-pr { color: #888; font-size: 11px; }
         #ach-toast { position: fixed; top: 14px; left: 50%; transform: translate(-50%, -90px); z-index: 8000; background: #111; border: 1px solid #fd0; color: #fd0; padding: 8px 16px; display: flex; flex-direction: column; align-items: center; font-size: 12px; letter-spacing: 1px; transition: transform .35s; pointer-events: none; }
@@ -100,10 +107,10 @@
         .dpad-left { grid-area: left; }
         .dpad-right { grid-area: right; }
         .dpad-down { grid-area: down; }
-        .dpad-btn { width: clamp(34px, 10vw, 48px); height: clamp(34px, 10vw, 48px); background: #2a2a2a; border: 2px solid #555; color: #aaa; font-size: clamp(12px, 4vw, 18px); display: flex; align-items: center; justify-content: center; border-radius: 8px; touch-action: manipulation; cursor: pointer; }
+        .dpad-btn { width: clamp(34px, 10vw, 48px); height: clamp(34px, 10vw, 48px); background: var(--panel-2); border: 2px solid #555; color: #aaa; font-size: clamp(12px, 4vw, 18px); display: flex; align-items: center; justify-content: center; border-radius: 8px; touch-action: manipulation; cursor: pointer; }
         .dpad-btn:active, .dpad-btn.pressed { background: #0af; border-color: #0ff; color: #fff; }
         #action-btns { display: flex; gap: clamp(3px, 1.5vw, 10px); flex-shrink: 0; }
-        .action-btn { width: clamp(36px, 11vw, 52px); height: clamp(36px, 11vw, 52px); border-radius: 50%; background: #2a2a2a; border: 2px solid #555; font-size: clamp(14px, 5vw, 22px); display: flex; align-items: center; justify-content: center; touch-action: manipulation; cursor: pointer; }
+        .action-btn { width: clamp(36px, 11vw, 52px); height: clamp(36px, 11vw, 52px); border-radius: 50%; background: var(--panel-2); border: 2px solid #555; font-size: clamp(14px, 5vw, 22px); display: flex; align-items: center; justify-content: center; touch-action: manipulation; cursor: pointer; }
         .action-btn:active, .action-btn.pressed { transform: scale(0.9); }
         #btn-touch-sword:active, #btn-touch-sword.pressed { background: #600; border-color: #f44; }
         #btn-touch-bow:active, #btn-touch-bow.pressed { background: #4a2a0a; border-color: #d80; }

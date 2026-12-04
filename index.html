@@ -6,6 +6,12 @@
     <title>Another Dungeon Game</title>
     <link rel="icon" type="image/png" href="assets/icons/sword.png">
     
+    <meta name="description" content="Another Dungeon Game: a free roguelike that runs in your browser. Fight your way down, beat the bosses, climb the global leaderboard. English and Czech.">
+    <meta name="theme-color" content="#14120f">
+    <meta property="og:title" content="Another Dungeon Game">
+    <meta property="og:description" content="A free browser roguelike. How deep can you go?">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +21,7 @@
         <div style="color:#f44"><span id="label-hp">HP</span><br><b id="hp" style="font-size:24px">200</b><span style="font-size:12px; opacity:0.6">/200</span></div>
         <div style="color:#0af"><span id="label-floor">FLOOR</span> <b id="floor">1</b></div>
         <div style="font-size:11px; color:#aaa;"><span id="label-atk">ATK:</span> +<span id="atk-bonus">0</span> | <span id="label-def">DEF:</span> <span id="def-bonus">0</span></div>
-        <hr style="width:100%; border:1px solid #444">
+        <hr style="width:100%; border:1px solid var(--line)">
         <div class="hot-slot"><img src="assets/icons/sword.png" id="img-sword" style="display:none"></div>
         <div class="hot-slot">
             <div class="durability-bg"><div id="dur-bar" class="durability-fill"></div></div>
@@ -38,7 +44,7 @@
 
             <div class="overlay-layer">
                 <div id="ui-menu" class="ui-panel">
-                    <h1 style="color:#0f0; margin-bottom: 5px;">ANOTHER DUNGEON GAME</h1>
+                    <h1 style="color:var(--accent); letter-spacing:4px; margin-bottom: 5px;">ANOTHER DUNGEON GAME</h1>
                     <p style="color:#ccc; font-style: italic; margin-bottom: 20px;">Just another dungeon game</p>
                     <div id="menu-buttons">
                         <button id="start-btn">START ADVENTURE</button>
